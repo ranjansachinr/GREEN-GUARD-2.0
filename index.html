@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d30"><title>GREEN GUARD 2.0</title><link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="topbar"><a class="brand" href="#"><span class="mark">✳</span><span><b>GREEN GUARD</b><small>2.0 · SMART GARDEN SYSTEM</small></span></a><div class="top-actions"><span class="mode"><i></i> Prototype preview</span><button id="themeBtn" class="round" aria-label="Toggle theme">◐</button><span class="avatar">GG</span></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow">YOUR GARDEN, AT A GLANCE</p><h1>Grow with confidence.</h1><p class="muted">Your plants, water and garden care in one place.</p></div><div class="hero-note"><span>✦</span><div><b>Smart Water. Smarter Growth.</b><small>GREEN GUARD 2.0</small></div></div></section>
+<section class="stats">
+<article><small>PLANT ZONES</small><strong>04</strong><p>Independent monitoring <em>DEMO</em></p></article>
+<article><small>WATER USED TODAY</small><strong>2.4 <sup>L</sup></strong><p>Example measurement <em>DEMO</em></p></article>
+<article><small>WATER SAVED</small><strong>1.8 <sup>L</sup></strong><p>Example vs baseline <em>DEMO</em></p></article>
+</section>
+<section class="section-title"><div><p class="eyebrow">AUTOMATION</p><h2>Vacation mode</h2><p class="muted">Set your dates once. Your controller keeps checking each plant.</p></div><span class="pill" id="vacStatus">Not scheduled</span></section>
+<section class="vacation panel">
+ <div class="vac-intro"><div class="vac-icon">✈</div><div><h3>Water care while you're away</h3><p>ESP32 should keep running locally, even if your phone or internet is unavailable.</p></div></div>
+ <div class="form-grid">
+  <label>Departure date<input type="date" id="departDate"></label>
+  <label>Return date<input type="date" id="returnDate"></label>
+  <label>Daily moisture check time<input type="time" id="checkTime" value="07:00"></label>
+  <label>Schedule status<select id="scheduleMode"><option value="planned">Activate on departure date</option><option value="now">Activate immediately</option></select></label>
+ </div>
+ <div class="vac-actions"><button id="saveVacation" class="primary">Save vacation plan</button><button id="cancelVacation" class="secondary">Clear plan</button><span id="vacFeedback" class="feedback">No vacation plan saved.</span></div>
+ <div class="rule-box"><b>How automatic watering works</b><ol><li>At the check time, inspect each plant's moisture sensor separately.</li><li>Water only zones below their configured moisture target; schedule time never forces watering.</li><li>Check rain sensor, available suitable water, tank level and safety limits before pumping.</li><li>Water one zone at a time, measure flow, then stop at target or maximum run limit.</li></ol></div>
+ <p class="fine">Prototype note: this page saves the plan in this browser for demonstration. For true unattended operation, the saved dates and time must also be sent to the ESP32 and stored in non-volatile memory with a working RTC. Emergency remote activation requires internet/cloud connectivity at the moment of the command.</p>
+</section>
+<section class="section-title"><div><p class="eyebrow">WATER MANAGEMENT</p><h2>Tank levels</h2><p class="muted">Monitor collected rainwater and recovered drainage water.</p></div><span class="live"><i></i> SIMULATED READINGS</span></section>
+<section class="tank-grid">
+ <article class="panel tank" data-tank="rain"><div class="tank-head"><div><span class="tank-icon">☔</span><h3>Rainwater tank</h3><p class="muted">Rainwater supply</p></div><span id="rainStatus" class="status">Normal</span></div><div class="level"><strong id="rainPct">68%</strong><small>Tank capacity</small></div><div class="track"><div id="rainFill" class="fill" style="width:68%"></div></div><div class="scale"><span>Empty</span><span>Full</span></div><div class="tank-foot"><span>Available water</span><b id="rainLitres">6.8 / 10 L</b></div><label class="range-label" for="rainSlider">TEST LEVEL <output id="rainOut">68%</output></label><input id="rainSlider" type="range" min="0" max="100" value="68"><p class="fine">Demo slider — not a live sensor reading.</p></article>
+ <article class="panel tank" data-tank="recovery"><div class="tank-head"><div><span class="tank-icon">♻</span><h3>Recovery tank</h3><p class="muted">Collected drainage water</p></div><span id="recoveryStatus" class="status">Normal</span></div><div class="level"><strong id="recoveryPct">42%</strong><small>Tank capacity</small></div><div class="track"><div id="recoveryFill" class="fill" style="width:42%"></div></div><div class="scale"><span>Empty</span><span>Full</span></div><div class="tank-foot"><span>Available water</span><b id="recoveryLitres">4.2 / 10 L</b></div><label class="range-label" for="recoverySlider">TEST LEVEL <output id="recoveryOut">42%</output></label><input id="recoverySlider" type="range" min="0" max="100" value="42"><p class="fine">Demo slider — not a live sensor reading.</p></article>
+</section>
+<div class="alert panel" id="tankAlert"><span class="alert-icon">✓</span><div><b>Tank levels are in the normal range</b><p>Low/empty threshold: 10%. Full threshold: 95%.</p></div></div>
+<section class="section-title"><div><p class="eyebrow">PLANT CARE</p><h2>Your four plant zones</h2><p class="muted">Each plant is assessed independently.</p></div><span class="pill">Example data</span></section>
+<section class="plants">
+ <article class="plant panel"><span>🌿</span><div><b>Plant 01</b><small>Zone 1 · Moisture 54%</small><em>Healthy · DEMO</em></div></article>
+ <article class="plant panel"><span>🪴</span><div><b>Plant 02</b><small>Zone 2 · Moisture 31%</small><em class="attention">Check moisture target · DEMO</em></div></article>
+ <article class="plant panel"><span>🌱</span><div><b>Plant 03</b><small>Zone 3 · Moisture 62%</small><em>Healthy · DEMO</em></div></article>
+ <article class="plant panel"><span>🌵</span><div><b>Plant 04</b><small>Zone 4 · Moisture 47%</small><em>Healthy · DEMO</em></div></article>
+</section>
+<section class="section-title"><div><p class="eyebrow">WEATHER & CLIMATE</p><h2>Weather-aware watering</h2><p class="muted">Live online forecast plus offline local rain detection.</p></div><span class="pill" id="weatherStatus">Connecting…</span></section>
+<section class="weather-live panel">
+ <div class="weather-toolbar"><div><b id="weatherPlace">Bengaluru, India</b><small id="weatherUpdated">Loading live forecast…</small></div><div class="weather-actions"><button id="weatherLocation" class="secondary">Use my location</button><button id="weatherRefresh" class="primary">Refresh</button></div></div>
+ <div class="weather-current">
+  <div class="weather-main"><span id="weatherIcon">⛅</span><div><strong id="weatherTemp">--°C</strong><b id="weatherDescription">Loading weather</b></div></div>
+  <div class="weather-metrics"><div><small>RAIN CHANCE</small><strong id="weatherRain">--%</strong></div><div><small>HUMIDITY</small><strong id="weatherHumidity">--%</strong></div><div><small>WIND</small><strong id="weatherWind">-- km/h</strong></div></div>
+ </div>
+ <div class="forecast-heading"><b>Next 6 hours</b><small>Forecast estimate</small></div>
+ <div class="hourly-forecast" id="weatherHourly"><span class="weather-placeholder">Hourly forecast will appear here.</span></div>
+ <p class="weather-note" id="weatherAdvice">Weather forecasts are advisory. The physical rain sensor and soil-moisture readings remain essential for offline irrigation decisions.</p>
+ <p class="weather-error" id="weatherError" role="status"></p>
+</section>
+<section class="weather panel"><div><span class="weather-icon">🌧</span><b>Offline rain sensor</b><p>Detects rain happening now without internet. It cannot predict future rain.</p></div><div><span class="weather-icon">🌱</span><b>Soil-first watering</b><p>Soil moisture remains the final watering decision. A forecast alone must never start the pump.</p></div><div><span class="weather-icon">☁</span><b>Online forecast</b><p>Live forecast requires an internet connection. If unavailable, SPROUT continues with local sensors.</p></div></section>
+<section class="section-title">
+  <div>
+    <p class="eyebrow">SPROUT AI</p>
+    <h2>AI Plant Scanner</h2>
+    <p class="muted">Take or upload a plant photo to identify it.</p>
+  </div>
+  <span class="pill">Gemini AI</span>
+</section>
+
+<section class="panel plant-scanner">
+  <label for="plantPhoto">
+    <b>Choose a plant photo</b>
+  </label>
+
+  <input
+    type="file"
+    id="plantPhoto"
+    accept="image/*"
+    capture="environment"
+  >
+
+  <img
+    id="plantPreview"
+    alt="Selected plant preview"
+    style="display:none;max-width:100%;max-height:300px;border-radius:12px;margin-top:15px;"
+  >
+
+  <button id="identifyPlantBtn" class="primary" type="button">
+    Identify with SPROUT
+  </button>
+
+  <div
+    id="plantResult"
+    class="rule-box"
+    style="display:none;margin-top:15px;"
+  ></div>
+</section>
+<section class="sprout"><span class="sprout-mark">✿</span><div><b>SPROUT</b><p>Your gardening assistant · Ask. Learn. Grow.</p></div><button id="sproutBtn">Open assistant →</button></section>
+<footer><b>GREEN GUARD 2.0</b><span>Prototype build · Demo readings are not live hardware data</span></footer>
+</main><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="app.js"></script></body></html>
